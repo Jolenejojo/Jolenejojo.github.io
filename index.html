@@ -2,609 +2,587 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Jolene's Animation and Moving Image Portfolio.">
-  <meta name="theme-color" content="#111111">
-
-  <title>JOLENE. | Animation & Moving Image</title>
-
-  <style>
-    :root {
-      --bg: #111111;
-      --surface: #191919;
-      --text: #f5f5f5;
-      --muted: #999999;
-      --line: #333333;
-      --accent: #d6b98c;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 84%;
-      max-width: 1400px;
-      margin: auto;
-    }
-
-    /* Navigation */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(17,17,17,0.94);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-
-    .nav {
-      min-height: 80px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    nav {
-      display: flex;
-      gap: 30px;
-    }
-
-    nav a {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 1px;
-      transition: color .3s;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    /* Hero */
-
-    .hero {
-      min-height: 680px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 100px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: 4px;
-      margin-bottom: 30px;
-    }
-
-    .hero h1 {
-      font-size: clamp(48px, 8vw, 110px);
-      line-height: 1.04;
-      letter-spacing: -4px;
-      max-width: 1100px;
-      font-weight: 700;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-weight: 400;
-    }
-
-    .hero-description {
-      max-width: 550px;
-      margin-top: 35px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .hero-bottom {
-      margin-top: 50px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 13px 25px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: 1px;
-      transition: .3s;
-    }
-
-    .button:hover {
-      background: var(--accent);
-      color: #111;
-    }
-
-    /* Sections */
-
-    section {
-      padding: 110px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-label {
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 3px;
-      margin-bottom: 15px;
-    }
-
-    .section-title {
-      font-size: clamp(32px, 5vw, 55px);
-      margin-bottom: 45px;
-      letter-spacing: -1px;
-    }
-
-    /* Projects */
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 45px 25px;
-    }
-
-    .project-image {
-      aspect-ratio: 16 / 10;
-      background: #252525;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #777;
-      font-size: 12px;
-      letter-spacing: 2px;
-      transition: background .3s;
-    }
-
-    .project-image:hover {
-      background: #333;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .project-info {
-      padding-top: 17px;
-    }
-
-    .project-number {
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    .project-info h3 {
-      font-size: 22px;
-      margin: 7px 0;
-    }
-
-    .project-info p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* About */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 70px;
-    }
-
-    .about-text {
-      color: #bbbbbb;
-      font-size: 16px;
-      max-width: 580px;
-    }
-
-    .about-text p {
-      margin-bottom: 20px;
-    }
-
-    .education {
-      border-left: 1px solid var(--accent);
-      padding-left: 25px;
-    }
-
-    .education-item {
-      margin-bottom: 30px;
-    }
-
-    .education-item h3 {
-      font-size: 17px;
-    }
-
-    .education-item p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* Skills */
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .skill {
-      border: 1px solid var(--line);
-      padding: 12px 20px;
-      color: #cccccc;
-      font-size: 13px;
-      transition: .3s;
-    }
-
-    .skill:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Contact */
-
-    .contact-text {
-      color: var(--muted);
-      max-width: 500px;
-      margin-bottom: 30px;
-    }
-
-    footer {
-      padding: 30px 0;
-      color: #777;
-      font-size: 12px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    /* Mobile */
-
-    @media (max-width: 700px) {
-      .container {
-        width: 90%;
-      }
-
-      .nav {
-        min-height: 70px;
-        flex-direction: column;
-        justify-content: center;
-        gap: 12px;
-        padding: 15px 0;
-      }
-
-      nav {
-        gap: 16px;
-      }
-
-      nav a {
-        font-size: 10px;
-      }
-
-      .hero {
-        min-height: 550px;
-        padding: 70px 0;
-      }
-
-      .hero h1 {
-        letter-spacing: -2px;
-      }
-
-      section {
-        padding: 75px 0;
-      }
-
-      .project-grid,
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-grid {
-        gap: 40px;
-      }
-
-      .footer-content {
-        flex-direction: column;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JOLENE - Animation, Moving Image and Creative Portfolio">
+<title>JOLENE | Animation & Moving Image</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #111110;
+  --panel: #191918;
+  --text: #f1eee8;
+  --muted: #a5a19a;
+  --accent: #c9ad83;
+  --line: #34332f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 88%);
+  margin: auto;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(17,17,16,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  min-height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow, .section-label {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: 1.08;
+  font-weight: 500;
+  max-width: 850px;
+  margin: 25px 0;
+}
+
+.hero h1 em {
+  color: var(--accent);
+}
+
+.hero-description {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 13px 24px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+section {
+  padding: 105px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 500;
+  margin: 15px 0 40px;
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 760px;
+  font-size: 15px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+}
+
+.project-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.project-image {
+  aspect-ratio: 16 / 9;
+  background: #292824;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #817d74;
+  font-size: 12px;
+  letter-spacing: 2px;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 25px;
+}
+
+.project-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.project-type {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+}
+
+.info-block {
+  margin-bottom: 32px;
+}
+
+.info-block h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.info-block .date {
+  color: var(--accent);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.info-block p, .info-block li {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.info-block ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-box {
+  background: var(--panel);
+  padding: 25px;
+  border: 1px solid var(--line);
+}
+
+.skill-box h3 {
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.skill-box p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-text {
+  color: var(--muted);
+  max-width: 550px;
+}
+
+.email {
+  color: var(--accent);
+  font-size: clamp(19px, 3vw, 28px);
+  display: inline-block;
+  margin-top: 25px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .nav-inner {
+    flex-direction: column;
+    padding: 15px 0;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 540px;
+  }
+
+  section {
+    padding: 75px 0;
+  }
+
+  .project-grid, .two-column, .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- Navigation -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">JOLENE.</a>
+    <div class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#work">WORK</a>
+      <a href="#about">ABOUT</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </div>
+</nav>
 
-  <header>
-    <div class="container nav">
+<header class="hero" id="home">
+  <div class="container">
+    <p class="eyebrow">ANIMATION · FILM · MOVING IMAGE</p>
+    <h1>Creating Stories<br>Through <em>Moving Images.</em></h1>
+    <p class="hero-description">
+      I am a creative multimedia and animation graduate
+      interested in 2D and 3D animation, visual storytelling,
+      film production and digital media.
+      I enjoy transforming creative ideas into engaging
+      visual experiences.
+    </p>
+    <a href="#work" class="button">EXPLORE MY WORK ↗</a>
+  </div>
+</header>
 
-      <a href="#home" class="logo">JOLENE.</a>
+<main>
 
-      <nav>
-        <a href="#home">HOME</a>
-        <a href="#work">WORK</a>
-        <a href="#about">ABOUT</a>
-        <a href="#skills">SKILLS</a>
-        <a href="#contact">CONTACT</a>
-      </nav>
+<section id="work">
+  <div class="container">
+    <p class="section-label">01 / SELECTED WORKS</p>
+    <h2 class="section-title">Creative Projects</h2>
+    <p class="intro">
+      A selection of academic and independent projects
+      exploring animation, visual development and moving image.
+    </p>
+
+    <div class="project-grid" style="margin-top:45px;">
+
+      <article class="project-card">
+        <div class="project-image">ADD PROJECT IMAGE</div>
+        <div class="project-info">
+          <p class="project-type">2D ANIMATION · EXPERIMENTAL</p>
+          <h3>Experimental Animation</h3>
+          <p>
+            An experimental 2D animation exploring visual
+            transformation, symbolism and emotional expression.
+            The sequence moves from an eye-opening moment to
+            a flower, a smiling face and a final act of destruction.
+          </p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-image">ADD PROJECT IMAGE</div>
+        <div class="project-info">
+          <p class="project-type">3D MODELLING · MAYA</p>
+          <h3>3D Modelling & Animation</h3>
+          <p>
+            3D academic projects exploring modelling,
+            visual composition and animation workflows
+            using Autodesk Maya.
+          </p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-image">ADD PROJECT IMAGE</div>
+        <div class="project-info">
+          <p class="project-type">COLLABORATIVE ANIMATION</p>
+          <h3>Animation Production</h3>
+          <p>
+            Contributed to draft animation and clean-up
+            in a collaborative production. Focused on
+            maintaining consistency in drawing styles,
+            colours and character details.
+          </p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-image">ADD PROJECT IMAGE</div>
+        <div class="project-info">
+          <p class="project-type">FILM · MOVING IMAGE</p>
+          <h3>Obituary of a Tree</h3>
+          <p>
+            A collaborative moving-image project completed
+            during postgraduate study at the University
+            of Sydney. My role was Art Designer.
+          </p>
+        </div>
+      </article>
 
     </div>
-  </header>
-
-  <main>
-
-    <!-- Hero -->
-
-    <section class="hero container" id="home">
-
-      <p class="eyebrow">
-        ANIMATION · FILM · MOVING IMAGE
-      </p>
-
-      <h1>
-        Creating Stories<br>
-        Through <span>Moving</span> Images.
-      </h1>
-
-      <p class="hero-description">
-        An animation and moving image graduate
-        interested in visual storytelling,
-        character-driven narratives and creative production.
-      </p>
-
-      <div class="hero-bottom">
-        <a href="#work" class="button">EXPLORE MY WORK ↘</a>
-      </div>
-
-    </section>
-
-    <!-- Selected Works -->
-
-    <section id="work">
-
-      <div class="container">
-
-        <p class="section-label">01 / PORTFOLIO</p>
-
-        <h2 class="section-title">Selected Works.</h2>
-
-        <div class="project-grid">
-
-          <article class="project">
-
-            <a href="#contact" class="project-image">
-              <span>PROJECT IMAGE 01</span>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">01 / 2D ANIMATION</span>
-              <h3>Experimental Animation</h3>
-              <p>
-                2D Animation · Visual Storytelling · Personal Project
-              </p>
-            </div>
-
-          </article>
-
-          <article class="project">
-
-            <a href="#contact" class="project-image">
-              <span>PROJECT IMAGE 02</span>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">02 / 3D</span>
-              <h3>3D Modelling & Animation</h3>
-              <p>
-                Maya · 3D Modelling · Rendering
-              </p>
-            </div>
-
-          </article>
-
-          <article class="project">
-
-            <a href="#contact" class="project-image">
-              <span>PROJECT IMAGE 03</span>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">03 / PRODUCTION</span>
-              <h3>Collaborative Animation</h3>
-              <p>
-                Draft · Cleanup · Animation Production
-              </p>
-            </div>
-
-          </article>
-
-          <article class="project">
-
-            <a href="#contact" class="project-image">
-              <span>PROJECT IMAGE 04</span>
-            </a>
-
-            <div class="project-info">
-              <span class="project-number">04 / MOVING IMAGE</span>
-              <h3>Film & Moving Image</h3>
-              <p>
-                Film Production · Editing · Visual Narrative
-              </p>
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- About -->
-
-    <section id="about">
-
-      <div class="container">
-
-        <p class="section-label">02 / ABOUT</p>
-
-        <h2 class="section-title">A Little About Me.</h2>
-
-        <div class="about-grid">
-
-          <div class="about-text">
-
-            <p>
-              I am an animation and moving image graduate
-              with an interest in visual storytelling,
-              character animation and creative production.
-            </p>
-
-            <p>
-              Through university projects and personal work,
-              I have explored different approaches to
-              animation, film and visual communication.
-            </p>
-
-            <p>
-              I enjoy developing ideas into visual experiences
-              and collaborating with others throughout
-              the creative process.
-            </p>
-
-          </div>
-
-          <div class="education">
-
-            <div class="education-item">
-              <h3>Master of Moving Image</h3>
-              <p>The University of Sydney</p>
-            </div>
-
-            <div class="education-item">
-              <h3>Bachelor of Animation</h3>
-              <p>University of Technology Sydney</p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- Skills -->
-
-    <section id="skills">
-
-      <div class="container">
-
-        <p class="section-label">03 / CAPABILITIES</p>
-
-        <h2 class="section-title">Skills & Software.</h2>
-
-        <div class="skills">
-
-          <span class="skill">Autodesk Maya</span>
-          <span class="skill">Adobe Photoshop</span>
-          <span class="skill">Adobe After Effects</span>
-          <span class="skill">Adobe Premiere Pro</span>
-          <span class="skill">2D Animation</span>
-          <span class="skill">3D Modelling</span>
-          <span class="skill">Video Editing</span>
-          <span class="skill">Visual Storytelling</span>
-          <span class="skill">Animation Production</span>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- Contact -->
-
-    <section id="contact">
-
-      <div class="container">
-
-        <p class="section-label">04 / GET IN TOUCH</p>
-
-        <h2 class="section-title">
-          Let's Create Something.
-        </h2>
-
-        <p class="contact-text">
-          I am interested in animation, film,
-          creative production and collaborative projects.
-          Feel free to get in touch.
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="section-label">02 / ABOUT ME</p>
+    <h2 class="section-title">A Little About Me</h2>
+
+    <p class="intro">
+      I am a creative multimedia and animation graduate
+      with a Bachelor of Animation from the University of
+      Technology Sydney and a Master of Moving Image from
+      the University of Sydney.
+
+      <br><br>
+
+      My creative interests include 2D and 3D animation,
+      3D modelling, visual storytelling and digital content
+      production.
+
+      <br><br>
+
+      Through academic and independent projects, I have
+      developed experience in animation production,
+      film-making, visual development and post-production.
+      I enjoy exploring creative ideas and working with
+      others to create engaging visual experiences.
+    </p>
+
+    <div class="two-column" style="margin-top:55px;">
+      <div class="info-block">
+        <h3>University of Technology Sydney</h3>
+        <p class="date">2020 – 2023</p>
+        <p>Bachelor of Animation</p>
+        <p>Relevant studies:</p>
+        <p>
+          2D and 3D Animation, Concept Art,
+          Visual Development, Storytelling,
+          Motion Graphics and Digital Media.
         </p>
-
-        <p style="color:#999; font-size:13px;">
-          Contact details coming soon.
-        </p>
-
       </div>
 
-    </section>
+      <div class="info-block">
+        <h3>University of Sydney</h3>
+        <p class="date">2024 – 2026</p>
+        <p>Master of Moving Image</p>
+        <p>Relevant studies:</p>
+        <p>
+          Film Production, Screenwriting,
+          Experimental Film, Post-production
+          and Digital Media.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  </main>
+<section id="experience">
+  <div class="container">
+    <p class="section-label">03 / EXPERIENCE</p>
+    <h2 class="section-title">Work Experience</h2>
 
-  <!-- Footer -->
-
-  <footer>
-
-    <div class="container footer-content">
-
-      <span>JOLENE. © 2026</span>
-
-      <span>ANIMATION · FILM · MOVING IMAGE</span>
-
-      <a href="#home">BACK TO TOP ↑</a>
-
+    <div class="info-block">
+      <h3>Interior Design Assistant</h3>
+      <p class="date">Design Company · China · 2024</p>
+      <ul>
+        <li>Assisted with interior design development and spatial layout planning.</li>
+        <li>Created visual presentation materials and architectural visualisations.</li>
+        <li>Used AutoCAD, Photoshop and SketchUp for design tasks.</li>
+        <li>Developed an understanding of spatial composition, materials and visual aesthetics.</li>
+      </ul>
     </div>
 
-  </footer>
+    <div class="info-block">
+      <h3>Collaborative Animation Production</h3>
+      <p class="date">University Projects · UTS</p>
+      <ul>
+        <li>Worked on draft animation and clean-up for selected sequences.</li>
+        <li>Maintained visual consistency in drawing styles, colours and character details.</li>
+        <li>Used ShotGrid / Shotgun to upload work, review production progress and manage versions.</li>
+        <li>Collaborated with team members during the animation production process.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <p class="section-label">04 / WHAT I DO</p>
+    <h2 class="section-title">Skills & Tools</h2>
+
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h3>Animation & Creative</h3>
+        <p>
+          2D Animation<br>
+          3D Animation<br>
+          3D Modelling<br>
+          Visual Storytelling<br>
+          Concept Development<br>
+          Visual Development
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Software</h3>
+        <p>
+          Autodesk Maya<br>
+          Adobe Photoshop<br>
+          Adobe After Effects<br>
+          Adobe Premiere Pro<br>
+          AutoCAD<br>
+          SketchUp
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Production Workflow</h3>
+        <p>
+          ShotGrid / Shotgun<br>
+          Version Management<br>
+          Shot Upload<br>
+          Animation Clean-up<br>
+          Film Production<br>
+          Post-production
+        </p>
+      </div>
+    </div>
+
+    <div class="info-block" style="margin-top:35px;">
+      <h3>Languages</h3>
+      <p>Mandarin — Native</p>
+      <p>English — Conversational</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <p class="section-label">05 / GET IN TOUCH</p>
+    <h2 class="section-title">Let's Create Something.</h2>
+    <p class="contact-text">
+      I am interested in animation, film,
+      creative production and collaborative projects.
+      Feel free to get in touch.
+    </p>
+
+    <a href="mailto:jolenewenlin@gmail.com" class="email">
+      jolenewenlin@gmail.com ↗
+    </a>
+
+    <br>
+
+    <a href="mailto:jolenewenlin@gmail.com" class="button">
+      EMAIL ME
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <p>© 2026 JOLENE. ALL RIGHTS RESERVED.</p>
+    <p>ANIMATION · FILM · MOVING IMAGE</p>
+  </div>
+</footer>
 
 </body>
 </html>
