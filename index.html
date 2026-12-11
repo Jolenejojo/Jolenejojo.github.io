@@ -163,49 +163,29 @@ section {
   border-color: var(--accent);
 }
 
-.project-image {
-  aspect-ratio: 16 / 9;
-  background: #292824;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #817d74;
-  font-size: 12px;
-  letter-spacing: 2px;
-  overflow: hidden;
-}
 
-  .project-card .project-image img {
-  width: 75% !important;
-  height: 75% !important;
-  max-width: 75% !important;
-  max-height: 75% !important;
-  object-fit: contain !important;
-}
-
-.project-card .project-image {
-  height: 200px !important;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+/* Project image container */
 .project-image {
-  aspect-ratio: 16 / 9;
   height: 200px;
+  width: 100%;
+  background: #191918;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #191918;
   overflow: hidden;
 }
 
-.project-image img {
+/* All project images */
+.project-card .project-image img,
+.project-card > img {
   width: 75%;
-  height: 75%;
+  height: 150px;
+  max-width: 75%;
   object-fit: contain;
+  display: block;
+  margin: 0 auto;
 }
-}
+
 
 .project-info {
   padding: 25px;
@@ -421,8 +401,6 @@ footer {
       <article class="project-card">
         <img src="assets/images/collaborative-animation.jpg"
      alt="Collaborative Animation">
-        <img src="assets/images/collaborative-animation2.jpg"
-     alt="Collaborative Animation">
         <div class="project-info">
           <p class="project-type">COLLABORATIVE ANIMATION</p>
           <h3>Animation Production</h3>
@@ -436,17 +414,19 @@ footer {
       </article>
 
       <article class="project-card">
-        <div class="project-image">ADD PROJECT IMAGE</div>
-        <div class="project-info">
-          <p class="project-type">FILM · MOVING IMAGE</p>
-          <h3>Obituary of a Tree</h3>
-          <p>
-            A collaborative moving-image project completed
-            during postgraduate study at the University
-            of Sydney. My role was Art Designer.
-          </p>
-        </div>
-      </article>
+  <div class="project-image">
+    <img src="assets/images/collaborative-animation2.jpg"
+         alt="Collaborative Animation">
+  </div>
+  <div class="project-info">
+    <p class="project-type">COLLABORATIVE ANIMATION</p>
+    <h3>Animation Production</h3>
+    <p>
+      Contributed to draft animation and clean-up
+      in a collaborative production.
+    </p>
+  </div>
+</article>
 
     </div>
   </div>
